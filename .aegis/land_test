@@ -1,0 +1,2 @@
+git diff --quiet 36f964e61ceeb4e2ba84ee3933569fb5f27cae90 HEAD -- . ':(exclude)AGENTS.md' ':(exclude)README.md' ':(exclude)CHANGELOG.md' ':(exclude).aegis/land_test' && for doc in AGENTS.md README.md CHANGELOG.md; do test -f "$doc" && test ! -L "$doc" && grep -q '[^[:space:]]' "$doc" || exit 1; done
+# Documentation-only baseline. Source changes require an appropriate owner-reviewed test recipe.
